@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+     PixelOS 17 for the Xiaomi 17 (pudding): the changes to lineage.xml.
+     Build instructions: README.md of local_manifests_pudding (branch seventeen).
+-->
+<manifest>
+  <!-- Device tree: branch seventeen adds the PixelOS product -->
+  <extend-project name="device_xiaomi_pudding" revision="seventeen" />
+</manifest>
