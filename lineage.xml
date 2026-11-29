@@ -33,4 +33,8 @@
        modules (qcom_us), until it is part of LineageOS -->
   <project path="hardware/xiaomi" name="android_hardware_xiaomi"
            remote="pudding" revision="pudding/fingerprint-modules" />
+
+  <!-- Hello Dolby: Dolby Atmos controller app, inherited by the device tree -->
+  <project path="hardware/hellodolby" name="hardware_hellodolby"
+           remote="pudding" revision="lineage-24.0" />
 </manifest>
