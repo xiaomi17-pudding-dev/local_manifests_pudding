@@ -37,7 +37,7 @@ proprietary files are hosted on GitLab because of their size (Git LFS).
 | Stage | Status | Manifest |
 |---|---|---|
 | LineageOS 24.0 (`lineage_pudding`, branch `lineage-24.0`) | runs, in testing | [`lineage.xml`](lineage.xml) |
-| Linux 6.18 kernel (built from source) | boots, in testing | [`kernel-6.18.xml`](kernel-6.18.xml) |
+| Linux 6.18 kernel (built from source) | default kernel of the ROM builds | [`kernel-6.18.xml`](kernel-6.18.xml) |
 | Other AOSP-based ROMs | not started | _coming_ |
 
 ## Building (once a stage is available)
@@ -103,9 +103,9 @@ it does not compile a kernel. That repository has one branch per kernel variant,
 
 | Branch | Kernel | Modules |
 |---|---|---|
-| `pudding/android16-6.12` (selected) | GKI android16-6.12, built from source (ACK) | GKI modules built from source, vendor modules from the stock firmware |
+| `pudding/android16-6.12` | GKI android16-6.12, built from source (ACK) | GKI modules built from source, vendor modules from the stock firmware |
 | `pudding/android16-6.12-stock` | Stock HyperOS kernel, unmodified | All from the stock firmware |
-| `pudding/android17-6.18` | Linux 6.18 (android17-6.18), built from source; in testing | All built from source in the same build |
+| `pudding/android17-6.18` (selected) | Linux 6.18 (android17-6.18), built from source | All built from source in the same build |
 
 To use another variant, edit `.repo/local_manifests/pudding.xml` before `repo sync`: keep exactly
 one of the three `device/xiaomi/pudding-kernel` entries (the other two are commented out). After a
