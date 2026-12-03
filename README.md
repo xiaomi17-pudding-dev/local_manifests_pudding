@@ -20,7 +20,7 @@ On GitHub in [`xiaomi17-pudding-dev`](https://github.com/xiaomi17-pudding-dev), 
 | [`vendor_xiaomi_sm8850-common`](https://gitlab.com/xiaomi17-pudding-dev/vendor_xiaomi_sm8850-common) (GitLab) | Proprietary files from the stock vendor partition |
 | [`vendor_xiaomi_pudding`](https://gitlab.com/xiaomi17-pudding-dev/vendor_xiaomi_pudding) (GitLab) | Proprietary files from the stock odm partition (the GitHub repo of the same name only points here) |
 | [`vendor_xiaomi_miuicamera-pudding`](https://gitlab.com/xiaomi17-pudding-dev/vendor_xiaomi_miuicamera-pudding) (GitLab) | Proprietary files of the MIUI camera app |
-| `device_xiaomi_pudding-kernel` | GKI kernel and GKI modules built from source (ACK); stock DTBs, DTBO and vendor modules. Branch `pudding/android17-6.18`: Linux 6.18 kernel and all modules built from source |
+| `device_xiaomi_pudding-kernel` | Kernel, DTBs, kernel modules and kernel UAPI headers the ROM build packs, one branch per kernel variant (see [Kernel](#kernel)) |
 | `android_kernel_common` | Android Common Kernel; branch `pudding/android17-6.18` = ACK `android17-6.18-2026-09_r16` plus pudding fixes |
 | `android_kernel_qcom_sm8850` | Fork of the LineageOS SM8850 kernel; branch `pudding/android17-6.18-xiaomi`: ported to android17-6.18, with the Xiaomi drivers of pudding |
 | `android_kernel_qcom_sm8850-modules` | Fork of the LineageOS SM8850 kernel modules (techpack); branch `pudding/android17-6.18-xiaomi`: ported to android17-6.18, with the Xiaomi drivers of pudding |
@@ -95,11 +95,28 @@ units with the Qualcomm ultrasonic fingerprint sensor are supported. The build h
 apps; banking apps that require Play Integrity device integrity will not work on an unlocked
 bootloader.
 
-### Linux 6.18 kernel
+### Kernel
 
-The ROM build uses the kernel prebuilts of `device_xiaomi_pudding-kernel`. To build the 6.18
-kernel and its modules from source, add `kernel-6.18.xml` next to the device manifest
-(`pudding.xml`) and sync:
+The ROM build packs the kernel, the DTBs and the kernel modules of `device_xiaomi_pudding-kernel`;
+it does not compile a kernel. That repository has one branch per kernel variant, and `lineage.xml`
+(saved as `pudding.xml`) selects one:
+
+| Branch | Kernel | Modules |
+|---|---|---|
+| `pudding/android16-6.12` (selected) | GKI android16-6.12, built from source (ACK) | GKI modules built from source, vendor modules from the stock firmware |
+| `pudding/android16-6.12-stock` | Stock HyperOS kernel, unmodified | All from the stock firmware |
+| `pudding/android17-6.18` | Linux 6.18 (android17-6.18), built from source; in testing | All built from source in the same build |
+
+To use another variant, edit `.repo/local_manifests/pudding.xml` before `repo sync`: keep exactly
+one of the three `device/xiaomi/pudding-kernel` entries (the other two are commented out). After a
+change of variant, run `m installclean` and remove
+`out/soong/.intermediates/vendor/lineage/build/soong/generated_kernel_includes` once, so the kernel
+headers are regenerated. The DTBs and the DTBO are the stock ones in all variants.
+
+#### Building the 6.18 kernel from source
+
+Only needed to rebuild the prebuilts of `pudding/android17-6.18`. Add `kernel-6.18.xml` next to the
+device manifest (`pudding.xml`) and sync:
 
 ```bash
 curl -o .repo/local_manifests/kernel-6.18.xml \
@@ -109,7 +126,7 @@ repo sync -c --no-tags -j$(nproc)
 
 The build and the update of the prebuilts are described in the README of
 [`device_xiaomi_pudding-kernel`](https://github.com/xiaomi17-pudding-dev/device_xiaomi_pudding-kernel/tree/pudding/android17-6.18)
-(branch `pudding/android17-6.18`).
+(branch `pudding/android17-6.18`); the 6.12 GKI build is described on its branch `pudding/android16-6.12`.
 
 ## Principles
 

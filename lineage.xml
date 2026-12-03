@@ -13,9 +13,18 @@
   <project path="device/xiaomi/sm8850-common" name="device_xiaomi_sm8850-common"
            remote="pudding" revision="lineage-24.0" />
 
-  <!-- Prebuilt stock kernel, DTBs, kernel modules and kernel UAPI headers -->
+  <!-- Kernel, DTBs, kernel modules and kernel UAPI headers. Keep exactly one of the three:
+       android16-6.12         GKI 6.12 kernel and GKI modules built from source, stock vendor modules
+       android16-6.12-stock   stock HyperOS kernel and modules, unmodified
+       android17-6.18         Linux 6.18 kernel and all modules built from source (in testing) -->
   <project path="device/xiaomi/pudding-kernel" name="device_xiaomi_pudding-kernel"
-           remote="pudding" revision="lineage-24.0" />
+           remote="pudding" revision="pudding/android16-6.12" />
+  <!--
+  <project path="device/xiaomi/pudding-kernel" name="device_xiaomi_pudding-kernel"
+           remote="pudding" revision="pudding/android16-6.12-stock" />
+  <project path="device/xiaomi/pudding-kernel" name="device_xiaomi_pudding-kernel"
+           remote="pudding" revision="pudding/android17-6.18" />
+  -->
 
   <!-- Proprietary files from the stock firmware (hosted on GitLab, uses Git LFS) -->
   <project path="vendor/xiaomi/pudding" name="vendor_xiaomi_pudding"
