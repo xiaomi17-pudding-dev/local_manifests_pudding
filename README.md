@@ -20,7 +20,10 @@ On GitHub in [`xiaomi17-pudding-dev`](https://github.com/xiaomi17-pudding-dev), 
 | [`vendor_xiaomi_sm8850-common`](https://gitlab.com/xiaomi17-pudding-dev/vendor_xiaomi_sm8850-common) (GitLab) | Proprietary files from the stock vendor partition |
 | [`vendor_xiaomi_pudding`](https://gitlab.com/xiaomi17-pudding-dev/vendor_xiaomi_pudding) (GitLab) | Proprietary files from the stock odm partition (the GitHub repo of the same name only points here) |
 | [`vendor_xiaomi_miuicamera-pudding`](https://gitlab.com/xiaomi17-pudding-dev/vendor_xiaomi_miuicamera-pudding) (GitLab) | Proprietary files of the MIUI camera app |
-| `device_xiaomi_pudding-kernel` | GKI kernel and GKI modules built from source (ACK); stock DTBs, DTBO and vendor modules |
+| `device_xiaomi_pudding-kernel` | GKI kernel and GKI modules built from source (ACK); stock DTBs, DTBO and vendor modules. Branch `pudding/android17-6.18`: Linux 6.18 kernel and all modules built from source |
+| `android_kernel_common` | Android Common Kernel; branch `pudding/android17-6.18` = ACK `android17-6.18-2026-09_r16` plus pudding fixes |
+| `android_kernel_qcom_sm8850` | Fork of the LineageOS SM8850 kernel; branch `pudding/android17-6.18-xiaomi`: ported to android17-6.18, with the Xiaomi drivers of pudding |
+| `android_kernel_qcom_sm8850-modules` | Fork of the LineageOS SM8850 kernel modules (techpack); branch `pudding/android17-6.18-xiaomi`: ported to android17-6.18, with the Xiaomi drivers of pudding |
 | `android_hardware_xiaomi` | Fork of LineageOS `hardware/xiaomi`; branch `pudding/fingerprint-modules` adds the ultrasonic fingerprint modules |
 | `hardware_hellodolby` | Hello Dolby, a Dolby Atmos controller app (by marcmyworld), inherited by the device tree |
 | `android_kernel_xiaomi_sm8850` | Xiaomi kernel source (branch `popsicle-w-oss`, unmodified) |
@@ -34,6 +37,7 @@ proprietary files are hosted on GitLab because of their size (Git LFS).
 | Stage | Status | Manifest |
 |---|---|---|
 | LineageOS 24.0 (`lineage_pudding`, branch `lineage-24.0`) | runs, in testing | [`lineage.xml`](lineage.xml) |
+| Linux 6.18 kernel (built from source) | boots, in testing | [`kernel-6.18.xml`](kernel-6.18.xml) |
 | Other AOSP-based ROMs | not started | _coming_ |
 
 ## Building (once a stage is available)
@@ -90,6 +94,22 @@ Not tested yet: calls and mobile data, GPS, NFC and the sensors. Known limitatio
 units with the Qualcomm ultrasonic fingerprint sensor are supported. The build has no Google
 apps; banking apps that require Play Integrity device integrity will not work on an unlocked
 bootloader.
+
+### Linux 6.18 kernel
+
+The ROM build uses the kernel prebuilts of `device_xiaomi_pudding-kernel`. To build the 6.18
+kernel and its modules from source, add `kernel-6.18.xml` next to the device manifest
+(`pudding.xml`) and sync:
+
+```bash
+curl -o .repo/local_manifests/kernel-6.18.xml \
+  https://raw.githubusercontent.com/xiaomi17-pudding-dev/local_manifests_pudding/lineage-24.0/kernel-6.18.xml
+repo sync -c --no-tags -j$(nproc)
+```
+
+The build and the update of the prebuilts are described in the README of
+[`device_xiaomi_pudding-kernel`](https://github.com/xiaomi17-pudding-dev/device_xiaomi_pudding-kernel/tree/pudding/android17-6.18)
+(branch `pudding/android17-6.18`).
 
 ## Principles
 

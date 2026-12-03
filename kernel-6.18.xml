@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+     Kernel sources (Linux 6.18) for the Xiaomi 17 (pudding), next to lineage.xml.
+     Only needed to rebuild the kernel; the ROM build uses the prebuilts in
+     device/xiaomi/pudding-kernel. Build instructions: README.md of device_xiaomi_pudding-kernel.
+-->
+<manifest>
+  <remote name="pudding-lineageos" fetch="https://github.com/LineageOS" />
+
+  <!-- Kleaf kernel platform of LineageOS -->
+  <include name="manifests/snippets/kernel-6.18.xml" />
+
+  <!-- ACK android17-6.18-2026-09_r16 plus the pudding fixes -->
+  <remove-project name="kernel/common" path="kernel/platform/kernel-6.18/common" />
+  <project path="kernel/platform/kernel-6.18/common" name="android_kernel_common"
+           remote="pudding" revision="pudding/android17-6.18" />
+
+  <!-- The kernel-6.18 snippet has no mkbootimg; the Qualcomm boot image rules need it -->
+  <project path="kernel/platform/kernel-6.18/tools/mkbootimg" name="platform/system/tools/mkbootimg"
+           remote="aosp" revision="2405c2f60447a01a9e5a34a6fcd10fa826efa7d8" upstream="main-kernel-2026" />
+
+  <!-- SM8850 kernel, modules and device trees -->
+  <project path="kernel/platform/kernel-6.18/vendor/qcom/sm8850" name="android_kernel_qcom_sm8850"
+           remote="pudding" revision="pudding/android17-6.18-xiaomi" />
+  <project path="kernel/platform/kernel-6.18/vendor/qcom/sm8850-modules" name="android_kernel_qcom_sm8850-modules"
+           remote="pudding" revision="pudding/android17-6.18-xiaomi" />
+  <project path="kernel/platform/kernel-6.18/vendor/qcom/sm8850-devicetrees"
+           name="android_kernel_qcom_sm8850-devicetrees" remote="pudding-lineageos" revision="lineage-24.0" />
+</manifest>
