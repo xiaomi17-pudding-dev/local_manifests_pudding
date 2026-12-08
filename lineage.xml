@@ -18,10 +18,10 @@
        android16-6.12-stock   stock HyperOS kernel and modules, unmodified
        android17-6.18         Linux 6.18 kernel and all modules built from source -->
   <project path="device/xiaomi/pudding-kernel" name="device_xiaomi_pudding-kernel"
-           remote="pudding" revision="pudding/android17-6.18" />
+           remote="pudding" revision="pudding/android16-6.12" />
   <!--
   <project path="device/xiaomi/pudding-kernel" name="device_xiaomi_pudding-kernel"
-           remote="pudding" revision="pudding/android16-6.12" />
+           remote="pudding" revision="pudding/android17-6.18" />
   <project path="device/xiaomi/pudding-kernel" name="device_xiaomi_pudding-kernel"
            remote="pudding" revision="pudding/android16-6.12-stock" />
   -->
