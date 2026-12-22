@@ -61,11 +61,6 @@
   <!-- LineageOS EuiccPolicy, required by XiaomiEuicc in hardware/xiaomi -->
   <project path="packages/apps/EuiccPolicy" name="android_packages_apps_EuiccPolicy" remote="pudding-lineage" />
 
-  <!-- LineageOS touch AIDL interface (hardware/xiaomi implements it); not part of the Neoteric-OS
-       interfaces -->
-  <project path="hardware/lineage/interfaces/touch" name="android_hardware_lineage_interfaces_touch"
-           remote="pudding" revision="lineage-24.0" />
-
   <!-- Neoteric-OS device/qcom/common, plus the guards of hardware/qcom-caf/sm8850 (canoe) -->
   <remove-project name="android_device_qcom_common" />
   <project path="device/qcom/common" name="android_device_qcom_common" remote="neoteric">

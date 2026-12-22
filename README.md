@@ -25,7 +25,6 @@ On GitHub in [`xiaomi17-pudding-dev`](https://github.com/xiaomi17-pudding-dev), 
 | `android_kernel_common` | Android Common Kernel; branch `pudding/android17-6.18` = ACK `android17-6.18-2026-09_r16` plus pudding fixes |
 | `android_kernel_qcom_sm8850` | Fork of the LineageOS SM8850 kernel; branch `pudding/android17-6.18-xiaomi`: ported to android17-6.18, with the Xiaomi drivers of pudding |
 | `android_kernel_qcom_sm8850-modules` | Fork of the LineageOS SM8850 kernel modules (techpack); branch `pudding/android17-6.18-xiaomi`: ported to android17-6.18, with the Xiaomi drivers of pudding |
-| `android_hardware_lineage_interfaces_touch` | LineageOS `vendor.lineage.touch` AIDL interface, unchanged, for trees without `hardware/lineage/interfaces` |
 | `android_device_qcom_sepolicy_vndr` | Fork of LineageOS `device/qcom/sepolicy_vndr`; branch `pudding/neoteric-powercap` leaves the powercap sysfs labels to the Neoteric-OS platform policy |
 | `android_hardware_xiaomi` | Fork of LineageOS `hardware/xiaomi`; branch `pudding/fingerprint-modules` adds the ultrasonic fingerprint modules |
 | `hardware_hellodolby` | Hello Dolby, a Dolby Atmos controller app (by marcmyworld), inherited by the device tree |
