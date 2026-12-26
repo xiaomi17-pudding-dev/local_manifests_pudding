@@ -44,7 +44,7 @@
   <!-- The device builds the thermal HAL from LineageOS hardware/qcom-caf/thermal; the Neoteric-OS
        copy defines the same modules. The Wi-Fi HAL is Neoteric-OS hardware/qcom/wlan (it matches its
        wpa_supplicant) -->
-  <remove-project name="platform/hardware/qcom/thermal" />
+  <remove-project name="android_hardware_qcom_thermal" />
   <!-- Defines init.qti.ufs.rc, which the device ships from its stock copy; nothing else uses it -->
   <remove-project name="platform/vendor/qcom-opensource/mmc-utils" />
 
@@ -84,6 +84,9 @@
     <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8450/audio/Android.mk" />
     <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8450/Android.mk" />
     <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8450/Android.bp" />
+    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8450-6.6/audio/Android.mk" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8450-6.6/Android.mk" />
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8450-6.6/Android.bp" />
     <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8550/audio/Android.mk" />
     <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8550/Android.mk" />
     <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8550/Android.bp" />
