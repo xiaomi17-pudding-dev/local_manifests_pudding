@@ -72,7 +72,7 @@ m bacon
 
 The OTA package is `out/target/product/pudding/lineage-24.0-<date>-UNOFFICIAL-pudding.zip`,
 the recovery image `out/target/product/pudding/recovery.img`. The phone must run the stock
-firmware the blobs come from (HyperOS OS3.0.335.0.XPCEUXM, see the device tree READMEs).
+firmware the blobs come from (HyperOS OS4.0.4.0.XPCEUXM, see the device tree READMEs).
 
 First installation: flash the recovery image to the active slot's recovery partition
 (`fastboot getvar current-slot`, then `fastboot flash recovery_<slot> recovery.img`), boot
