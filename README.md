@@ -16,6 +16,7 @@ On GitHub in [`xiaomi17-pudding-dev`](https://github.com/xiaomi17-pudding-dev), 
 | `local_manifests_pudding` | This repo: `repo` manifests and build instructions |
 | `device_xiaomi_sm8850-common` | Common device tree for the Xiaomi 17 series (SM8850) |
 | `device_xiaomi_pudding` | Device tree for the Xiaomi 17 |
+| `device_xiaomi_pudding-optional` | Optional feature pack: XiaomiParts and the charging, display and touch extras, inherited by the device tree when present |
 | `device_xiaomi_miuicamera-pudding` | MIUI camera app of the stock firmware, inherited by the device tree |
 | [`vendor_xiaomi_sm8850-common`](https://gitlab.com/xiaomi17-pudding-dev/vendor_xiaomi_sm8850-common) (GitLab) | Proprietary files from the stock vendor partition |
 | [`vendor_xiaomi_pudding`](https://gitlab.com/xiaomi17-pudding-dev/vendor_xiaomi_pudding) (GitLab) | Proprietary files from the stock odm partition (the GitHub repo of the same name only points here) |
@@ -31,6 +32,14 @@ On GitHub in [`xiaomi17-pudding-dev`](https://github.com/xiaomi17-pudding-dev), 
 
 Each repo carries its own README with the stock firmware version it is based on. The
 proprietary files are hosted on GitLab because of their size (Git LFS).
+
+### Optional feature pack
+
+`lineage.xml` includes `device_xiaomi_pudding-optional`. The device tree inherits it with
+`inherit-product-if-exists`, so builds with the project synced get XiaomiParts and the optional
+charging, battery, music, display and touch features. To make a clean build without them, remove
+the `device/xiaomi/pudding-optional` project from your local manifest (or delete the directory
+after syncing) and build normally; the rest of the device tree is unchanged.
 
 ## Stages
 

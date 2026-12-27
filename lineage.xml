@@ -48,6 +48,12 @@
   <project path="hardware/hellodolby" name="hardware_hellodolby"
            remote="pudding" revision="lineage-24.0" />
 
+  <!-- Optional features: XiaomiParts and the charging, display and touch extras.
+       The device tree inherits this only when present; remove this project for a clean
+       build without the optional feature pack. -->
+  <project path="device/xiaomi/pudding-optional" name="device_xiaomi_pudding-optional"
+           remote="pudding" revision="lineage-24.0" />
+
   <!-- Kleaf GKI 6.12 kernel platform: the same projects as LineageOS
        snippets/kernel-6.12.xml, embedded so every base manifest (LineageOS, PixelOS and
        Neoteric-OS) gets the complete platform. Remote "aosp" comes from the base manifest. -->
