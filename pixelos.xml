@@ -6,4 +6,6 @@
 <manifest>
   <!-- Device tree: branch seventeen adds the PixelOS product -->
   <extend-project name="device_xiaomi_pudding" revision="seventeen" />
+  <!-- Optional pack: branch seventeen adds the PixelOS Now Playing/music recognition features -->
+  <extend-project name="device_xiaomi_pudding-optional" revision="seventeen" />
 </manifest>
