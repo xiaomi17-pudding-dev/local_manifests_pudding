@@ -9,6 +9,7 @@
   <!-- Device and vendor trees: branch cnb adds the Neoteric-OS product and its build switches -->
   <extend-project name="device_xiaomi_pudding" revision="cnb" />
   <extend-project name="device_xiaomi_sm8850-common" revision="cnb" />
+  <extend-project name="device_xiaomi_pudding-optional" revision="cnb" />
   <extend-project name="vendor_xiaomi_pudding" revision="cnb" />
   <extend-project name="vendor_xiaomi_sm8850-common" revision="cnb" />
   <!-- LineageOS projects the device trees use that Neoteric-OS does not ship. Neoteric-OS has its
