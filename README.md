@@ -16,7 +16,7 @@ On GitHub in [`xiaomi17-pudding-dev`](https://github.com/xiaomi17-pudding-dev), 
 | `local_manifests_pudding` | This repo: `repo` manifests and build instructions |
 | `device_xiaomi_sm8850-common` | Common device tree for the Xiaomi 17 series (SM8850) |
 | `device_xiaomi_pudding` | Device tree for the Xiaomi 17 |
-| `device_xiaomi_pudding-optional` | Optional feature pack: XiaomiParts and the charging, display and touch extras, inherited by the device tree when present |
+| `device_xiaomi_pudding-optional` | Optional feature pack (XiaomiParts and charging, display, touch, haptics extras); `lineage-24.0` generic, `seventeen` PixelOS additions, `cnb` Neoteric-OS adjustments; inherited by the device tree when present |
 | `device_xiaomi_miuicamera-pudding` | MIUI camera app of the stock firmware, inherited by the device tree |
 | [`vendor_xiaomi_sm8850-common`](https://gitlab.com/xiaomi17-pudding-dev/vendor_xiaomi_sm8850-common) (GitLab) | Proprietary files from the stock vendor partition |
 | [`vendor_xiaomi_pudding`](https://gitlab.com/xiaomi17-pudding-dev/vendor_xiaomi_pudding) (GitLab) | Proprietary files from the stock odm partition (the GitHub repo of the same name only points here) |
@@ -37,9 +37,25 @@ proprietary files are hosted on GitLab because of their size (Git LFS).
 
 `lineage.xml` includes `device_xiaomi_pudding-optional`. The device tree inherits it with
 `inherit-product-if-exists`, so builds with the project synced get XiaomiParts and the optional
-charging, battery, music, display and touch features. To make a clean build without them, remove
+charging, battery, display, touch and haptics features. To make a clean build without them, remove
 the `device/xiaomi/pudding-optional` project from your local manifest (or delete the directory
 after syncing) and build normally; the rest of the device tree is unchanged.
+
+The optional repository uses the same branch layout as the device trees:
+
+- `lineage-24.0` — generic optional features shared by LineageOS 24.0, PixelOS 17 and
+  Neoteric-OS 5.0 (append-only; selected by `lineage.xml`).
+- `seventeen` — PixelOS 17 additions rebased on `lineage-24.0` (Now Playing and music
+  recognition, including the `frameworks/base` and `vendor/custom` patches);
+  `pixelos.xml` extends the optional project to this branch.
+- `cnb` — Neoteric-OS 5.0 adjustments rebased on `lineage-24.0` (omits the Lineage
+  Health/PowerShare providers that Neoteric-OS does not ship); `neoteric.xml` extends the
+  optional project to this branch.
+
+Optional-specific changes to other projects (device vibrator tuner/gain curves, common
+VINTF/SELinux rules, the Now Playing framework shim and the PixelOS `vendor/custom` overlay
+patch) are carried as patches inside the optional repository and applied by its `vendorsetup.sh`
+when the optional pack is present. The clean device trees carry no optional feature patches.
 
 ## Stages
 
